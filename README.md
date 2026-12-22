@@ -74,3 +74,26 @@ Open Uptime Kuma from `http://localhost:8080`. Choose SQLite and create an admin
 | Apache listener | TCP Port | Hostname - `apache`, port - `80` Interval - `15` |
 
 Kuma reaches the Apache by its service name on the network. Inside the Kuma container, localhost points back to Kuma itself.  
+
+## Testing the monitors
+Start with both monitors showing UP on the dashboard. Please run each test separately and wait for the next check before restoring the service. 
+
+### Test 1 - Changing the website response
+```bash
+  docker compose exec -T apache sh -c 'echo MAINTENANCE > /usr/local/apache2/htdocs/health.txt'
+  curl -i http://localhost:8081/health.txt
+```
+Apache should return with 200 ok but the keyword will be MAINTENANCE now. So Apache webpage should go `DOWN` and Apache listener will remain `UP`. 
+
+| Command | What is does |
+| --- | --- | 
+| `exec` | Runs the command inside the running Apache container |
+| `-T ` | Skips the terminal |
+| `>` | Replaces the contents of the container health.txt file |
+
+Now you can restore the file from your computer.
+```bash
+  docker compose cp web/health.txt apache:/usr/local/apache2/htdocs/health.txt
+```
+
+### Test 2 - Stopping the web server
