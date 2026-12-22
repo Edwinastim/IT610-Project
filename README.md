@@ -39,9 +39,37 @@ volumes:
     external: true
     name: Kuma-data
 ```
+The address 127.0.0.1 limits access to the local computer
+
 
 | Service | Open in browser | Port inside Docker |
 | --- | --- | --- |
 | Uptime Kuma | `http://localhost:8080` | 3001 |
 | Apache | `http://localhost:8081` | 80 |
 
+# Running the Project
+## Prepare the storage
+```bash
+  docker volume create Kuma-data
+  docker volume inspect Kuma-data
+```
+The first line creates the volume. 
+The second line shows its details. 
+
+## Building and starting both containers
+```bash
+  docker compose up -d --build
+  docker compose ps
+```
+Line 1 builds the Apache image. Also leaves it up running in the background
+Line 2 Lists the running services and their port mappings. 
+
+## Setting up the monitors
+Open Uptime Kuma from `http://localhost:8080`. Choose SQLite and create an admin account. Then please follow the following to configure the monitors.
+
+| Monitor Name | Type | Settings |
+| --- | --- | --- |
+| Apache Webpage | HTTP(s) - keyword | URL - `http://apache/health.txt`, keyword - `200_OK`, Interval - `15` |
+| Apache listener | TCP Port | Hostname - `apache`, port - `80` Interval - `15` |
+
+Kuma reaches the Apache by its service name on the network. Inside the Kuma container, localhost points back to Kuma itself.  
