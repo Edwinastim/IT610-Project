@@ -3,3 +3,12 @@
 
 ## About the Project
 I created an IT infrastructure monitoring system using Docker, Uptime Kuma, and Apache. The purpose of this project is to provide IT admins with a centralized platform to monitor web server availability, response times, and server interruptions. I used Docker Compose to deploy both Uptime Kuma and a customized Apache web server. The Docker volume keeps the monitoring data when the containers are replaced. 
+
+## Building the Apache Image
+I put the webpage in web/index.html and added a file called web/health.txt. health.txt contains the word 200_OK. Uptime Kuma looks for the word each time it check the site. Then in web/Dockerfile copies both files into Apache.
+  FROM httpd:2.4-alpine
+  COPY index.html /usr/local/apache2/htdocs/index.html
+  COPY health.txt /usr/local/apache2/htdocs/health.txt
+
+##Connecting the containers
+I added Apache and Uptime Kuma using docker compose. I named the volume Kuma-Data
