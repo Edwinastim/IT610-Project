@@ -39,7 +39,7 @@ volumes:
     external: true
     name: Kuma-data
 ```
-```
+```markdown
 | Service | Open in browser | Port inside Docker |
 | Uptime Kuma | `http://localhost:8080` | 3001 |
 |Apache | `http://localhost:8081` | 80 |
