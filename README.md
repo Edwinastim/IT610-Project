@@ -6,7 +6,7 @@ I created an IT infrastructure monitoring system using Docker, Uptime Kuma, and 
 
 ## Building the Apache Image
 I put the webpage in web/index.html and added a file called web/health.txt. health.txt contains the word 200_OK. Uptime Kuma looks for the word each time it check the site. Then in web/Dockerfile copies both files into Apache.
-``` Dockerfile
+``` #Dockerfile
   FROM httpd:2.4-alpine
   COPY index.html /usr/local/apache2/htdocs/index.html
   COPY health.txt /usr/local/apache2/htdocs/health.txt
