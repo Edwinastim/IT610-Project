@@ -1,0 +1,22 @@
+name: Monitor
+services:
+  kuma:
+    image: louislam/uptime-kuma:2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:3001"
+    volumes:
+      - data:/app/data
+
+  apache:
+    build: ./web
+    image: apache:project
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"
+
+volumes:
+  data:
+    external: true
+    name: Kuma-data
+
