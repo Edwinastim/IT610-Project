@@ -62,6 +62,7 @@ The second line shows its details.
   docker compose ps
 ```
 Line 1 builds the Apache image. Also leaves it up running in the background
+
 Line 2 Lists the running services and their port mappings. 
 
 ## Setting up the monitors
