@@ -14,4 +14,32 @@ I put the webpage in web/index.html and added a file called web/health.txt. heal
 ```
 
 ## Connecting the containers
-I added Apache and Uptime Kuma using docker compose. I named the volume Kuma-Data. The following is in the compose.yaml file. 
+I added Apache and Uptime Kuma using docker compose. I named the volume Kuma-Data. The following is in the compose.yaml file. Stores the kuma account that you will be creating and the monitoring settings that will be configured later. Also restarts a service if theres an unexpected exit
+
+```yaml
+name: Monitor
+services:
+  kuma:
+    image: louislam/uptime-kuma:2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:3001"
+    volumes:
+      - data:/app/data
+
+  apache:
+    build: ./web
+    image: apache:project
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"
+
+volumes:
+  data:
+    external: true
+    name: Kuma-data
+```
+| Service | Open in browser | Port inside Docker |
+| Uptime Kuma | `http://localhost:8080` | 3001 |
+|Apache | `http://localhost:8081` | 80 |
+
