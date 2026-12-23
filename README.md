@@ -97,3 +97,28 @@ Now you can restore the file from your computer.
 ```
 
 ### Test 2 - Stopping the web server
+```bash
+  docker compose start apache
+  docker compose ps -a
+```
+The first line stops the web server. The second line will show containers listed, even those containers that are not active. Both Apache monitors will show down on the dashboard. 
+
+```bash
+  docker compose start apache
+  curl -i http://localhost:8081/health.txt
+```
+This will start the container again and the Apache will respond with `200_OK`. The dashboard for both monitors should recover. 
+
+## Maintenance
+```bash
+  docker compose logs --tail 30 apache
+  docker compose logs --tail 30 kuma
+``` 
+In a full blown administrative setting an admin would be reviewing the dashboard on the daily and backing up the monitoring volume before updates. In case there is an issue backing up or if there's an issue connecting to the webpage, an admin will have to review logs in order to see what's going on. 
+
+To end the project just enter the code below. 
+```bash
+  docker compose down
+  docker compose up -d
+```
+
