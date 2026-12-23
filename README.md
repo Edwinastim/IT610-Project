@@ -122,3 +122,6 @@ To end the project just enter the code below.
   docker compose up -d
 ```
 
+# References
+- Uptime Kuma https://github.com/louislam/uptime-kuma
+- Apache image https://hub.docker.com/_/httpd
